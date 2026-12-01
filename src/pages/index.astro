@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 import { u } from '../lib/url';
 import { byId, artworks, regions, times, thumb } from '../lib/data';
 import news from '../data/news.json';
+import ExhibitionPoster from '../components/ExhibitionPoster.astro';
 
 const hero = byId('A03')!;
+const renderPosterSource = import.meta.env.DEV && process.env.POSTER_RENDER === 'true';
 const gates = [
   { seal: '壹', title: '時間', text: '從 18:00 黃昏到 05:00 黎明，看看夜裡有哪些活動。', href: 'timeline/', img: byId('A05')!.image!.src },
   { seal: '貳', title: '空間', text: '在江戶古地圖與今日東京之間，找到畫中的地點。', href: 'explore/', img: byId('B02')!.image!.src },
@@ -49,6 +51,25 @@ const gates = [
     <div class="fact reveal"><strong class="num">{times.length}</strong><span>個夜間時刻</span></div>
     <div class="fact reveal"><strong class="num">{regions.length}</strong><span>個城市區域</span></div>
     <div class="fact reveal"><strong class="num">4</strong><span>種人物視角</span></div>
+  </section>
+
+  <section class="poster-section" aria-labelledby="poster-heading">
+    <div class="poster-heading"><span class="seal">主視覺</span><h2 id="poster-heading">展覽主視覺</h2></div>
+    <div class="poster-layout">
+      <figure class="poster-figure"><ExhibitionPoster renderSource={renderPosterSource} /></figure>
+      <div class="poster-copy">
+        <p class="poster-eyebrow">EDO AFTER DARK <span>／</span> EXHIBITION POSTER</p>
+        <h3>一幅夜景，<br />一座城市的不同身影。</h3>
+        <p class="poster-lead">以《兩國花火》作為展覽的入口，從畫中的橋、船與煙火出發，走進江戶的夜晚。</p>
+        <div class="poster-concepts">
+          <div><span class="seal">壹</span><div><h4>夜色與燈火</h4><p>深靛色襯托畫中的夜空，和紙白與提燈金延續網站的夜間色調。</p></div></div>
+          <div><span class="seal">貳</span><div><h4>浮世繪的版畫美學</h4><p>完整呈現《兩國花火》，以直排展名與留白呼應木版畫的構圖。</p></div></div>
+          <div><span class="seal">參</span><div><h4>從黃昏到黎明</h4><p>18:00 至 05:00 標示展覽的敘事時間，引領觀眾循時間軸看展。</p></div></div>
+        </div>
+        <p class="poster-credit-web">歌川廣重，《兩國花火》，1858年。《名所江戶百景》，彩色木版畫。The Metropolitan Museum of Art，JP642。Public Domain / The Met Open Access。<br /><a href={hero.image!.sourceUrl} target="_blank" rel="noopener">查看 The Met 館藏資料 ↗</a></p>
+        <div class="poster-actions"><a class="btn" href={u('poster/exhibition-poster.png')} target="_blank" rel="noopener">查看完整海報 ↗</a><a class="btn" href={u('poster/exhibition-poster.png')} download="edo-after-dark-exhibition-poster.png">下載高解析度 PNG ↓</a></div>
+      </div>
+    </div>
   </section>
 
   <section class="news">
@@ -102,6 +123,24 @@ const gates = [
   .fact strong { display: block; font-size: 64px; font-weight: 400; color: var(--gold); line-height: 1; }
   .fact span { color: var(--paper-2); font-size: 14px; }
 
+  .poster-section { max-width: 1120px; margin: 0 auto 18vh; padding: 0 var(--gutter); }
+  .poster-heading { border-top: 1px solid var(--line); padding-top: 36px; margin-bottom: 42px; }
+  .poster-heading h2 { font-size: 32px; margin-top: 14px; }
+  .poster-layout { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: clamp(32px, 6vw, 76px); align-items: start; }
+  .poster-figure { margin: 0; }
+  .poster-copy { padding-top: 1rem; }
+  .poster-eyebrow { color: var(--gold); font: 14px var(--numeral); letter-spacing: .14em; }
+  .poster-eyebrow span { color: var(--vermilion-text); }
+  .poster-copy h3 { margin: 22px 0 20px; font-size: clamp(25px, 3vw, 38px); line-height: 1.55; }
+  .poster-lead { max-width: 34em; color: var(--paper-2); font-size: 16px; }
+  .poster-concepts { margin-top: 38px; }
+  .poster-concepts > div { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .poster-concepts .seal { justify-self: start; align-self: start; }
+  .poster-concepts h4 { font-family: var(--serif-display); font-weight: 400; font-size: 20px; color: var(--paper); }
+  .poster-concepts p { color: var(--paper-2); font-size: 15px; margin-top: 5px; }
+  .poster-credit-web { color: var(--mute); font-size: 13px; line-height: 1.8; margin-top: 24px; }
+  .poster-credit-web a { color: var(--paper-2); }
+  .poster-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .news { max-width: 1120px; margin: 0 auto 16vh; padding: 0 var(--gutter); }
   .news-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
   .news-head h2 { font-size: 32px; }
@@ -117,6 +156,8 @@ const gates = [
     .title { right: 14px; }
     .print { height: 74vh; }
     .news li { grid-template-columns: 1fr; gap: 4px; }
+    .poster-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .poster-copy { padding-top: 0; }
   }
   .hero:global([data-animated]) { cursor: none; }
   .hero:not([data-animated]) .lit { mask-image: none; -webkit-mask-image: none; }

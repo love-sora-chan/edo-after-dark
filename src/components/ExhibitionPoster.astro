@@ -1,0 +1,47 @@
+---
+import { u } from '../lib/url';
+
+// The live, editable composition is available in dev mode for high-resolution export.
+// Visitors receive the optimized rendering of this same composition.
+interface Props { renderSource?: boolean }
+const { renderSource = false } = Astro.props;
+---
+{renderSource ? (
+  <div class="poster" data-poster-source role="img" aria-label="江戶不打烊展覽海報：完整呈現歌川廣重《兩國花火》，右側為直排展名，下方標示展覽時間與館藏來源。">
+    <div class="poster-head"><span>EDO AFTER DARK</span><span>ONLINE EXHIBITION&nbsp; / &nbsp;浮世繪線上博物館</span></div>
+    <div class="poster-rule"></div>
+    <div class="poster-kicker">從黃昏<br />到黎明</div>
+    <img class="poster-art" src={u('poster/ryogoku-fireworks-met-jp642.jpg')} alt="" width="2617" height="3921" />
+    <div class="poster-title">江戶不打烊</div>
+    <div class="poster-seal">夜<br />行</div>
+    <div class="poster-caption">歌川廣重 <span>／</span> 兩國花火</div>
+    <div class="poster-bottom-rule"></div>
+    <div class="poster-subtitle">從黃昏到黎明的城市夜生活</div>
+    <div class="poster-time">18:00 <span>—</span> 05:00</div>
+    <div class="poster-credit">歌川廣重，《兩國花火》，1858年。<br />《名所江戶百景》，彩色木版畫。<br />The Metropolitan Museum of Art，JP642。<br />Public Domain / The Met Open Access.</div>
+    <div class="poster-index">江戶不打烊<br />展覽主視覺</div>
+  </div>
+) : (
+  <img class="poster-preview" src={u('poster/exhibition-poster.webp')} width="1240" height="1753" loading="lazy" alt="江戶不打烊展覽海報：歌川廣重《兩國花火》完整畫面旁，以直排文字呈現展名，底部標示展覽時間與館藏來源。" />
+)}
+
+<style>
+  .poster-preview { width: 100%; height: auto; display: block; }
+  .poster { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1000 / 1414; overflow: hidden; background: #0e1124; color: #efe6d2; line-height: 1; }
+  .poster-head { position: absolute; top: 5%; left: 8%; right: 8%; display: flex; align-items: baseline; justify-content: space-between; font-family: var(--numeral); font-size: 2.05cqw; letter-spacing: .12em; color: #cfc6b2; white-space: nowrap; }
+  .poster-head span:last-child { font-family: var(--serif); font-size: 1.55cqw; letter-spacing: .09em; }
+  .poster-rule, .poster-bottom-rule { position: absolute; left: 8%; right: 8%; height: 1px; background: rgba(239,230,210,.48); }
+  .poster-rule { top: 8%; }
+  .poster-kicker { position: absolute; top: 10.1%; left: 8%; font-family: var(--serif); font-size: 2.5cqw; line-height: 1.8; letter-spacing: .23em; color: #cfc6b2; }
+  .poster-art { position: absolute; left: 8%; top: 18%; width: 60%; height: auto; max-width: none; }
+  .poster-title { position: absolute; top: 18%; right: 10%; writing-mode: vertical-rl; font-family: var(--serif-display); font-size: 8.6cqw; letter-spacing: .16em; line-height: 1; white-space: nowrap; }
+  .poster-seal { position: absolute; top: 56%; right: 12%; padding: 1.25cqw 1.5cqw; background: #b8432f; color: #efe6d2; font-family: var(--serif-display); font-size: 2.8cqw; line-height: 1.25; text-align: center; }
+  .poster-caption { position: absolute; top: 83.2%; left: 8%; font-family: var(--serif); font-size: 1.9cqw; letter-spacing: .15em; color: #cfc6b2; }
+  .poster-caption span { color: #d8b46a; }
+  .poster-bottom-rule { top: 86.5%; }
+  .poster-subtitle { position: absolute; top: 89%; left: 8%; font-family: var(--serif); font-size: 2.75cqw; letter-spacing: .12em; white-space: nowrap; }
+  .poster-time { position: absolute; top: 88.1%; right: 8%; color: #d8b46a; font-family: var(--numeral); font-size: 3.65cqw; letter-spacing: .02em; white-space: nowrap; }
+  .poster-time span { font-size: 2.4cqw; }
+  .poster-credit { position: absolute; top: 92.7%; left: 8%; font-family: var(--serif); color: #cfc6b2; font-size: 1.55cqw; letter-spacing: .03em; line-height: 1.55; }
+  .poster-index { position: absolute; top: 93%; right: 8%; font-family: var(--serif); color: #cfc6b2; font-size: 1.6cqw; line-height: 1.55; letter-spacing: .12em; text-align: right; }
+</style>
